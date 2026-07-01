@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:i="clr-namespace:Avalonia.Xaml.Interactivity;assembly=Avalonia.Xaml.Interactivity"
+             xmlns:iac="clr-namespace:Avalonia.Xaml.Interactions.Core;assembly=Avalonia.Xaml.Interactions"
+             xmlns:vm="using:Kurs.ViewModels"
+			 xmlns:model="using:Kurs.Models"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Kurs.BooksView"
+			 x:DataType="vm:BooksViewModel">
+	<Design.DataContext>
+		<vm:BooksViewModel/>
+	</Design.DataContext>
+	<!--UserControl.Resources>
+		<DataTemplate x:Key="clientsTemplate" DataType="model:Publisher">
+			<StackPanel>
+				<StackPanel Orientation="Horizontal">
+					<TextBlock Text="{Binding PublisherName}"/>
+					<TextBlock Text=" "/>
+					<TextBlock Text="{Binding PublisherCity}"/>
+					<TextBlock Text=" "/>
+				</StackPanel>
+				<StackPanel Orientation="Horizontal">
+				</StackPanel>
+			</StackPanel>
+		</DataTemplate>
+	</UserControl.Resources-->
+	<Grid RowDefinitions="Auto,*,Auto">
+		<!-- Панель кнопок -->
+		<StackPanel Grid.Row="0" 
+			        Orientation="Horizontal" 
+			       Margin="10" 
+			       Spacing="10">
+			<Button Content="➕ Добавить" Command="{Binding AddCommand}"/>
+			<Button Content="✏️ Редактировать" Command="{Binding EditCommand}"/>
+			<Button Content="🗑️ Удалить" Command="{Binding DeleteCommand}"/>
+			<Button Content="🔄 Обновить" Command="{Binding LoadCommand}"/>
+		</StackPanel>
+
+		<!-- Таблица -->
+		<DataGrid Grid.Row="1"
+              ItemsSource="{Binding Books}"
+              SelectedItem="{Binding SelectedBook}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="All"
+              Margin="10,0">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Шифр книги" Binding="{Binding BookCipher}" Width="Auto"/>
+				<DataGridTextColumn Header="Автор" Binding="{Binding FirstAuthor}" Width="*"/>
+				<DataGridTextColumn Header="Наименование" Binding="{Binding BookName}" Width="*"/>
+				<DataGridTextColumn Header="Дата публикации" Binding="{Binding YearOfPublication}" Width="*"/>
+				<DataGridTextColumn Header="Цена" Binding="{Binding BookPrice}" Width="*"/>
+				<DataGridTextColumn Header="Количество копий" Binding="{Binding NumberOfCopies}" Width="*"/>
+				<DataGridTextColumn Header="Код Издателя" Binding="{Binding PublisherId}" Width="*"/>
+			</DataGrid.Columns>
+		</DataGrid>
+
+    <!-- Статус -->
+    <TextBlock Grid.Row="2" 
+               Text="{Binding StatusMessage2}" 
+               Foreground="Gray" 
+               Margin="10"/>
+	</Grid>
+</UserControl>
+

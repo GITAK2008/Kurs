@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:i="clr-namespace:Avalonia.Xaml.Interactivity;assembly=Avalonia.Xaml.Interactivity"
+             xmlns:iac="clr-namespace:Avalonia.Xaml.Interactions.Core;assembly=Avalonia.Xaml.Interactions"
+             xmlns:vm="using:Kurs.ViewModels"
+			 xmlns:model="using:Kurs.Models"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Kurs.PublishersView"
+			 x:DataType="vm:PublishersViewModel">
+	<Design.DataContext>
+		<vm:PublishersViewModel/>
+	</Design.DataContext>
+
+	<Grid RowDefinitions="Auto,*,Auto">
+    <!-- Панель кнопок -->
+    <StackPanel Grid.Row="0" 
+                Orientation="Horizontal" 
+                Margin="10" 
+                Spacing="10">
+      <Button Content="➕ Добавить" Command="{Binding AddCommand}"/>
+      <Button Content="✏️ Редактировать" Command="{Binding EditCommand}"/>
+      <Button Content="🗑️ Удалить" Command="{Binding DeleteCommand}"/>
+      <Button Content="🔄 Обновить" Command="{Binding LoadCommand}"/>
+    </StackPanel>
+
+    <!-- Таблица -->
+    <DataGrid Grid.Row="1"
+              ItemsSource="{Binding Publishers}"
+              SelectedItem="{Binding SelectedPublisher}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="All"
+              Margin="10,0">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="ID" Binding="{Binding PublisherId}" Width="Auto"/>
+        <DataGridTextColumn Header="Название" Binding="{Binding PublisherName}" Width="*"/>
+        <DataGridTextColumn Header="Город" Binding="{Binding PublisherCity}" Width="*"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <!-- Статус -->
+    <TextBlock Grid.Row="2" 
+               Text="{Binding StatusMessage}" 
+               Foreground="Gray" 
+               Margin="10"/>
+  </Grid>
+
+
+
+
+	
+</UserControl>
+

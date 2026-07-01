@@ -1,0 +1,87 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+	<NoWarn>$(NoWarn);NU1903</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <PackageReference Include="Avalonia" Version="12.0.5" />
+	  <PackageReference Include="Avalonia.Desktop" Version="12.0.5" />
+	  <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.0.0" />
+	  <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.5" />
+	  <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.5" />
+	  <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
+	  <PackageReference Include="Avalonia.Diagnostics" Version="11.3.18">
+		  <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+		  <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+	  </PackageReference>
+	  <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+	  <PackageReference Include="CsvHelper" Version="33.1.0" />
+	  <PackageReference Include="EPPlus" Version="8.6.0" />
+	  <PackageReference Include="itext.bouncy-castle-adapter" Version="9.6.0" />
+	  <PackageReference Include="itext7" Version="9.6.0" />
+	  <PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" Version="2.1.0-dev-798" />
+	  <PackageReference Include="MessageBox.Avalonia" Version="12.0.0" />
+	  <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.9">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+	  <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.9" />
+	  <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.9">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+	  <PackageReference Include="QuestPDF" Version="2026.6.1" />
+	  <PackageReference Include="ReactiveUI.Avalonia" Version="12.0.3" />
+	  <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.0.0.1" />
+	  <PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Views\ReaderEditWindow.axaml.cs">
+      <DependentUpon>ReaderEditWindow.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\BooksView.axaml.cs">
+      <DependentUpon>BooksView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\LoansView.axaml.cs">
+      <DependentUpon>LoansView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\GrafsView.axaml.cs">
+      <DependentUpon>GrafsView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\ImportsView.axaml.cs">
+      <DependentUpon>ImportsView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\BookEditWindow.axaml.cs">
+      <DependentUpon>BookEditWindow.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\PublishersEditWindow.axaml.cs">
+      <DependentUpon>PublishersEditWindow.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\ReportsView.axaml.cs">
+      <DependentUpon>ReportsView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\ReadersView.axaml.cs">
+      <DependentUpon>ReadersView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\LoanEditWindow.axaml.cs">
+      <DependentUpon>LoanEditWindow.axaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="DB_N.sqlite">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

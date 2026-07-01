@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Kurs.ViewModels"
+        x:Class="Kurs.Views.ReaderEditWindow"
+        x:DataType="vm:ReaderEditViewModel"
+        Title="Читатель"
+        Width="400"
+        Height="250"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+  <Grid Margin="15" RowDefinitions="Auto,Auto,Auto,*,Auto">
+    <StackPanel Grid.Row="0" Margin="0,5">
+      <TextBlock Text="ФИО:*"/>
+      <TextBox Text="{Binding ReaderFullName}" Watermark="Иванов Иван Иванович"/>
+    </StackPanel>
+
+    <StackPanel Grid.Row="1" Margin="0,5">
+      <TextBlock Text="Адрес:"/>
+      <TextBox Text="{Binding ReaderAddress}" Watermark="ул. Ленина, д. 1"/>
+    </StackPanel>
+
+    <StackPanel Grid.Row="2" Margin="0,5">
+      <TextBlock Text="Телефон:"/>
+      <TextBox Text="{Binding ReaderPhone}" Watermark="+7 (999) 123-45-67"/>
+    </StackPanel>
+
+    <TextBlock Grid.Row="3" Text="{Binding ErrorMessage3}" Foreground="Red" TextWrapping="Wrap"/>
+
+    <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button Content="Сохранить" Command="{Binding SaveCommand}" IsDefault="True"/>
+      <Button Content="Отмена" Command="{Binding CancelCommand}" IsCancel="True"/>
+    </StackPanel>
+  </Grid>
+
+</Window>

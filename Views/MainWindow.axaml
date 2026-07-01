@@ -1,0 +1,159 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Kurs.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Kurs.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="{Binding Title}"
+        xmlns:converters="clr-namespace:Kurs.Converters">
+    <Window.Resources>
+        <converters:ViewModelToViewConverter x:Key="ViewModelToViewConverter"/>
+	</Window.Resources>
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+    <Window.Styles>
+		<Style Selector="Button TextBlock">
+			<Setter Property="Foreground" Value="White" />
+		</Style>
+		<Style Selector="Button:pointerover TextBlock">
+			<Setter Property="Foreground" Value="Red" />
+		</Style>
+	</Window.Styles>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+			<ColumnDefinition Width="2*"/>
+			<ColumnDefinition Width="8*"/>
+
+		</Grid.ColumnDefinitions>
+
+
+		<StackPanel Background="Black"
+					Grid.Column="0">
+
+            <Button Margin="5"
+				Command="{Binding Navigate}"
+				CommandParameter="Home"
+				Height="100">
+                <StackPanel Orientation="Horizontal">
+					<Image Source="avares://Kurs/Assets/home.png"/>
+					<TextBlock Text="Главная"
+							   FontSize="24"
+							   VerticalAlignment="Center"
+							   Padding="10"/>
+				</StackPanel>
+            </Button>
+
+            <Button Margin="5"
+				Command="{Binding Navigate}"
+				CommandParameter="Publishers"
+				Height="100">
+				<StackPanel Orientation="Horizontal">
+					<Image Source="avares://Kurs/Assets/Publishers.png"/>
+					<TextBlock Text="Издательства"
+							   FontSize="24"
+							   VerticalAlignment="Center"
+							   Padding="10"/>
+				</StackPanel>
+			</Button>
+
+			<Button Margin="5"
+				Command="{Binding Navigate}"
+				CommandParameter="Books"
+				Height="100">
+				<StackPanel Orientation="Horizontal">
+					<Image Source="avares://Kurs/Assets/Books.png"/>
+					<TextBlock Text="Книги"
+							   FontSize="24"
+							   VerticalAlignment="Center"
+							   Padding="10"/>
+				</StackPanel>
+			</Button>
+
+			 <Button Margin="5"
+				Command="{Binding Navigate}"
+				CommandParameter="Readers"
+				Height="100">
+				<StackPanel Orientation="Horizontal">
+					<Image Source="avares://Kurs/Assets/Readers.png"/>
+					<TextBlock Text="Читатели"
+							   FontSize="24"
+							   VerticalAlignment="Center"
+							   Padding="10"/>
+				</StackPanel>
+			</Button>
+
+			 <Button Margin="5"
+				Command="{Binding Navigate}"
+				CommandParameter="Loans"
+				Height="100">
+				<StackPanel Orientation="Horizontal">
+					<Image Source="avares://Kurs/Assets/Loans.png"/>
+					<TextBlock Text="Выдачи"
+							   FontSize="24"
+							   VerticalAlignment="Center"
+							   Padding="10"/>
+				</StackPanel>
+			</Button>
+
+			 <Button Margin="5"
+				Command="{Binding Navigate}"
+				CommandParameter="Reports"
+				Height="100">
+				<StackPanel Orientation="Horizontal">
+					<Image Source="avares://Kurs/Assets/Report.png"/>
+					<TextBlock Text="Отчеты"
+							   FontSize="24"
+							   VerticalAlignment="Center"
+							   Padding="10"/>
+				</StackPanel>
+			</Button>
+
+			 <Button Margin="5"
+				Command="{Binding Navigate}"
+				CommandParameter="Grafs"
+				Height="100">
+				<StackPanel Orientation="Horizontal">
+					<Image Source="avares://Kurs/Assets/Graf.png"/>
+					<TextBlock Text="Графики"
+							   FontSize="24"
+							   VerticalAlignment="Center"
+							   Padding="10"/>
+				</StackPanel>
+			</Button>
+
+			 <Button Margin="5"
+				Command="{Binding Navigate}"
+				CommandParameter="Imports"
+				Height="100">
+				<StackPanel Orientation="Horizontal">
+					<Image Source="avares://Kurs/Assets/Import.png"/>
+					<TextBlock Text="Импорт/Экспорт"
+							   FontSize="24"
+							   VerticalAlignment="Center"
+							   Padding="10"/>
+				</StackPanel>
+
+			</Button>
+
+			<TextBlock Text="{Binding ConnectionStatus}" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                   FontSize="18" 
+                   FontWeight="Bold"
+                   Foreground="Green"/>
+        </StackPanel>
+		    
+        <Border Background="White" Grid.Column="1">
+			<ContentControl Content="{Binding CurrentPage, Converter={StaticResource ViewModelToViewConverter}}"/>
+
+		</Border>
+    <!--TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/-->
+	</Grid>
+
+</Window>

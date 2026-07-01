@@ -1,0 +1,189 @@
+<!-- Views/ImportsView.axaml -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kurs.ViewModels"
+             x:Class="Kurs.Views.ImportsView"
+             x:DataType="vm:ImportsViewModel">
+
+  <TabControl SelectedIndex="{Binding SelectedTabIndex}">
+
+    <!-- === JSON: ВСЯ БД === -->
+    <TabItem Header="🗄️ База данных (JSON)">
+      <Grid RowDefinitions="Auto,Auto,*" Margin="10">
+        
+        <!-- ИМПОРТ -->
+        <Border Grid.Row="0" BorderBrush="#2196F3" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+          <Grid RowDefinitions="Auto,Auto" Margin="10">
+            <TextBlock Grid.Row="0" Text="Импорт" Foreground="#2196F3" FontWeight="Bold" FontSize="12" Margin="0,0,0,5"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+              <Button Content="📂 JSON" Command="{Binding ImportDatabaseJsonCommand}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- ЭКСПОРТ -->
+        <Border Grid.Row="1" BorderBrush="#4CAF50" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+          <Grid RowDefinitions="Auto,Auto" Margin="10">
+            <TextBlock Grid.Row="0" Text="Экспорт" Foreground="#4CAF50" FontWeight="Bold" FontSize="12" Margin="0,0,0,5"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+              <Button Content="💾 JSON" Command="{Binding ExportDatabaseJsonCommand}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- Статус -->
+        <Border Grid.Row="2" BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Padding="10">
+          <TextBlock Text="{Binding JsonStatus}" TextWrapping="Wrap" FontFamily="Consolas"/>
+        </Border>
+      </Grid>
+    </TabItem>
+
+    <!-- === ИЗДАТЕЛИ === -->
+    <TabItem Header="📚 Издатели">
+      <Grid RowDefinitions="Auto,Auto,*" Margin="10">
+        <Border Grid.Row="0" BorderBrush="#2196F3" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+          <Grid RowDefinitions="Auto,Auto" Margin="10">
+            <TextBlock Grid.Row="0" Text="Импорт" Foreground="#2196F3" FontWeight="Bold" FontSize="12" Margin="0,0,0,5"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+              <Button Content="📂 CSV" Command="{Binding ImportPublishersCsvCommand}"/>
+              <Button Content="📊 Excel" Command="{Binding ImportPublishersExcelCommand}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Grid.Row="1" BorderBrush="#4CAF50" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+          <Grid RowDefinitions="Auto,Auto" Margin="10">
+            <TextBlock Grid.Row="0" Text="Экспорт" Foreground="#4CAF50" FontWeight="Bold" FontSize="12" Margin="0,0,0,5"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+              <Button Content="🔄 Загрузить" Command="{Binding LoadPublishersCommand}"/>
+              <Button Content="💾 CSV" Command="{Binding ExportPublishersCsvCommand}" IsEnabled="{Binding Publishers.Count}"/>
+              <Button Content="📊 Excel" Command="{Binding ExportPublishersExcelCommand}" IsEnabled="{Binding Publishers.Count}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="2" RowDefinitions="Auto,*">
+          <TextBlock Grid.Row="0" Text="{Binding PublishersStatus}" Foreground="Gray" Margin="0,0,0,5"/>
+          <DataGrid Grid.Row="1" ItemsSource="{Binding Publishers}" IsReadOnly="True" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ID" Binding="{Binding PublisherId}" Width="60"/>
+              <DataGridTextColumn Header="Название" Binding="{Binding PublisherName}" Width="*"/>
+              <DataGridTextColumn Header="Город" Binding="{Binding PublisherCity}" Width="*"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </Grid>
+    </TabItem>
+
+    <!-- === КНИГИ === -->
+    <TabItem Header="📖 Книги">
+      <Grid RowDefinitions="Auto,Auto,*" Margin="10">
+        <Border Grid.Row="0" BorderBrush="#2196F3" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+          <Grid RowDefinitions="Auto,Auto" Margin="10">
+            <TextBlock Grid.Row="0" Text="Импорт" Foreground="#2196F3" FontWeight="Bold" FontSize="12" Margin="0,0,0,5"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+              <Button Content="📂 CSV" Command="{Binding ImportBooksCsvCommand}"/>
+              <Button Content="📊 Excel" Command="{Binding ImportBooksExcelCommand}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Grid.Row="1" BorderBrush="#4CAF50" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+          <Grid RowDefinitions="Auto,Auto" Margin="10">
+            <TextBlock Grid.Row="0" Text="Экспорт" Foreground="#4CAF50" FontWeight="Bold" FontSize="12" Margin="0,0,0,5"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+              <Button Content="🔄 Загрузить" Command="{Binding LoadBooksCommand}"/>
+              <Button Content="💾 CSV" Command="{Binding ExportBooksCsvCommand}" IsEnabled="{Binding Books.Count}"/>
+              <Button Content="📊 Excel" Command="{Binding ExportBooksExcelCommand}" IsEnabled="{Binding Books.Count}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="2" RowDefinitions="Auto,*">
+          <TextBlock Grid.Row="0" Text="{Binding BooksStatus}" Foreground="Gray" Margin="0,0,0,5"/>
+          <DataGrid Grid.Row="1" ItemsSource="{Binding Books}" IsReadOnly="True" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Шифр" Binding="{Binding BookCipher}" Width="100"/>
+              <DataGridTextColumn Header="Автор" Binding="{Binding FirstAuthor}" Width="250"/>
+              <DataGridTextColumn Header="Название" Binding="{Binding BookName}" Width="*"/>
+              <DataGridTextColumn Header="Год" Binding="{Binding YearOfPublication}" Width="100"/>
+              <DataGridTextColumn Header="Цена" Binding="{Binding BookPrice}" Width="100"/>
+              <DataGridTextColumn Header="Экз." Binding="{Binding NumberOfCopies}" Width="100"/>
+              <DataGridTextColumn Header="Изд." Binding="{Binding PublisherId}" Width="100"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </Grid>
+    </TabItem>
+
+    <!-- === ЧИТАТЕЛИ === -->
+    <TabItem Header="👤 Читатели">
+      <Grid RowDefinitions="Auto,Auto,*" Margin="10">
+        <Border Grid.Row="0" BorderBrush="#2196F3" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+          <Grid RowDefinitions="Auto,Auto" Margin="10">
+            <TextBlock Grid.Row="0" Text="Импорт" Foreground="#2196F3" FontWeight="Bold" FontSize="12" Margin="0,0,0,5"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+              <Button Content="📂 CSV" Command="{Binding ImportReadersCsvCommand}"/>
+              <Button Content="📊 Excel" Command="{Binding ImportReadersExcelCommand}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Grid.Row="1" BorderBrush="#4CAF50" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+          <Grid RowDefinitions="Auto,Auto" Margin="10">
+            <TextBlock Grid.Row="0" Text="Экспорт" Foreground="#4CAF50" FontWeight="Bold" FontSize="12" Margin="0,0,0,5"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+              <Button Content="🔄 Загрузить" Command="{Binding LoadReadersCommand}"/>
+              <Button Content="💾 CSV" Command="{Binding ExportReadersCsvCommand}" IsEnabled="{Binding Readers.Count}"/>
+              <Button Content="📊 Excel" Command="{Binding ExportReadersExcelCommand}" IsEnabled="{Binding Readers.Count}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="2" RowDefinitions="Auto,*">
+          <TextBlock Grid.Row="0" Text="{Binding ReadersStatus}" Foreground="Gray" Margin="0,0,0,5"/>
+          <DataGrid Grid.Row="1" ItemsSource="{Binding Readers}" IsReadOnly="True" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ID" Binding="{Binding ReaderId}" Width="60"/>
+              <DataGridTextColumn Header="Ф.И.О." Binding="{Binding ReaderFullName}" Width="*"/>
+              <DataGridTextColumn Header="Адрес" Binding="{Binding ReaderAddress}" Width="*"/>
+              <DataGridTextColumn Header="Телефон" Binding="{Binding ReaderPhone}" Width="320"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </Grid>
+    </TabItem>
+
+    <!-- === ВЫДАЧИ === -->
+    <TabItem Header="📋 Выдачи">
+      <Grid RowDefinitions="Auto,Auto,*" Margin="10">
+        <Border Grid.Row="0" BorderBrush="#2196F3" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+          <Grid RowDefinitions="Auto,Auto" Margin="10">
+            <TextBlock Grid.Row="0" Text="Импорт" Foreground="#2196F3" FontWeight="Bold" FontSize="12" Margin="0,0,0,5"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+              <Button Content="📂 CSV" Command="{Binding ImportLoansCsvCommand}"/>
+              <Button Content="📊 Excel" Command="{Binding ImportLoansExcelCommand}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Grid.Row="1" BorderBrush="#4CAF50" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+          <Grid RowDefinitions="Auto,Auto" Margin="10">
+            <TextBlock Grid.Row="0" Text="Экспорт" Foreground="#4CAF50" FontWeight="Bold" FontSize="12" Margin="0,0,0,5"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+              <Button Content="🔄 Загрузить" Command="{Binding LoadLoansCommand}"/>
+              <Button Content="💾 CSV" Command="{Binding ExportLoansCsvCommand}" IsEnabled="{Binding Loans.Count}"/>
+              <Button Content="📊 Excel" Command="{Binding ExportLoansExcelCommand}" IsEnabled="{Binding Loans.Count}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="2" RowDefinitions="Auto,*">
+          <TextBlock Grid.Row="0" Text="{Binding LoansStatus}" Foreground="Gray" Margin="0,0,0,5"/>
+          <DataGrid Grid.Row="1" ItemsSource="{Binding Loans}" IsReadOnly="True" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ID" Binding="{Binding LoanId}" Width="80"/>
+              <DataGridTextColumn Header="Чит." Binding="{Binding ReaderId}" Width="100"/>
+              <DataGridTextColumn Header="Шифр" Binding="{Binding BookCipher}" Width="150"/>
+              <DataGridTextColumn Header="Дата" Binding="{Binding DateOfIssue, StringFormat={}{0:dd.MM.yyyy}}" Width="200"/>
+              <DataGridTextColumn Header="Подпись" Binding="{Binding Signature}" Width="*"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </Grid>
+    </TabItem>
+
+  </TabControl>
+</UserControl>

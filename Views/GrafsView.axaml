@@ -1,0 +1,119 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kurs.ViewModels"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             x:Class="Kurs.Views.GrafsView"
+             x:DataType="vm:GrafsViewModel">
+
+  <Grid Margin="10" RowDefinitions="Auto,*,Auto">
+
+    <!-- Заголовок и кнопки -->
+    <StackPanel Grid.Row="0" 
+                Orientation="Horizontal" 
+                Spacing="10" 
+                Margin="0,0,0,10">
+      <Button Content="📊 Построить все графики" 
+              Command="{Binding BuildAllChartsCommand}"
+              Background="#2196F3"
+              Foreground="White"
+              Padding="15,8"/>
+      <Button Content="📈 Построить текущий" 
+              Command="{Binding BuildCurrentChartCommand}"
+              Background="#4CAF50"
+              Foreground="White"
+              Padding="15,8"/>
+      <TextBlock Text="{Binding StatusMessage}"
+                 VerticalAlignment="Center"
+                 FontWeight="SemiBold"
+                 Foreground="DarkGreen"
+                 TextWrapping="Wrap"/>
+    </StackPanel>
+
+    <!-- Вкладки графиков — растягиваются на всё доступное пространство -->
+    <TabControl Grid.Row="1" 
+                SelectedIndex="{Binding SelectedChartIndex}">
+    
+    <!-- Вкладка 1: Столбчатый график -->
+    <TabItem Header="Выдачи по издательствам">
+        <Grid RowDefinitions="Auto,*">
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+                <Button Content="💾 Сохранить PNG" 
+                        Command="{Binding ExportCurrentChartCommand}"
+                        Margin="0,0,10,0"/>
+                <TextBlock Text="{Binding BarStats}" 
+                           VerticalAlignment="Center" 
+                           Foreground="Gray"/>
+            </StackPanel>
+            <lvc:CartesianChart Grid.Row="1" 
+                                Name="BarChart"
+                                Series="{Binding BarSeries}"
+                                XAxes="{Binding BarXAxes}"
+                                YAxes="{Binding BarYAxes}"/>
+        </Grid>
+    </TabItem>
+
+    <!-- Вкладка 2: Круговая диаграмма -->
+    <TabItem Header="Активные читатели">
+        <Grid RowDefinitions="Auto,*">
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+                <Button Content="💾 Сохранить PNG" 
+                        Command="{Binding ExportCurrentChartCommand}"
+                        Margin="0,0,10,0"/>
+                <TextBlock Text="{Binding PieStats}" 
+                           VerticalAlignment="Center" 
+                           Foreground="Gray"/>
+            </StackPanel>
+            <lvc:PieChart Grid.Row="1" 
+                          Name="PieChart"
+                          Series="{Binding PieSeries}"/>
+        </Grid>
+    </TabItem>
+
+    <!-- Вкладка 3: Линейный график -->
+    <TabItem Header="Динамика выдач">
+        <Grid RowDefinitions="Auto,*">
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+                <Button Content="💾 Сохранить PNG" 
+                        Command="{Binding ExportCurrentChartCommand}"
+                        Margin="0,0,10,0"/>
+                <TextBlock Text="{Binding LineStats}" 
+                           VerticalAlignment="Center" 
+                           Foreground="Gray"/>
+            </StackPanel>
+            <lvc:CartesianChart Grid.Row="1" 
+                                Name="LineChart"
+                                Series="{Binding LineSeries}"
+                                XAxes="{Binding LineXAxes}"
+                                YAxes="{Binding LineYAxes}"/>
+        </Grid>
+    </TabItem>
+
+    <!-- Вкладка 4: Гистограмма -->
+    <TabItem Header="Распределение по годам">
+        <Grid RowDefinitions="Auto,*">
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+                <Button Content="💾 Сохранить PNG" 
+                        Command="{Binding ExportCurrentChartCommand}"
+                        Margin="0,0,10,0"/>
+                <TextBlock Text="{Binding HistogramStats}" 
+                           VerticalAlignment="Center" 
+                           Foreground="Gray"/>
+            </StackPanel>
+            <lvc:CartesianChart Grid.Row="1" 
+                                Name="HistogramChart"
+                                Series="{Binding HistogramSeries}"
+                                XAxes="{Binding HistogramXAxes}"
+                                YAxes="{Binding HistogramYAxes}"/>
+        </Grid>
+    </TabItem>
+</TabControl>
+
+    <!-- Подсказка снизу -->
+    <TextBlock Grid.Row="2"
+               Text="💡 Нажмите 'Построить все графики' при первом открытии страницы"
+               FontSize="11"
+               Foreground="Gray"
+               Margin="0,5,0,0"/>
+
+  </Grid>
+</UserControl>

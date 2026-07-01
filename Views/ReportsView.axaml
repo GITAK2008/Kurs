@@ -1,0 +1,254 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kurs.ViewModels"
+             x:Class="Kurs.Views.ReportsView"
+             x:DataType="vm:ReportsViewModel">
+
+  <Grid Margin="10" RowDefinitions="Auto,Auto,*,Auto">
+
+    <!-- Заголовок и кнопки -->
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+      <Button Content="📊 Сформировать отчёты" 
+              Command="{Binding GenerateAllReportsCommand}"
+              Background="#2196F3" 
+              Foreground="White"
+              Padding="15,8"/>
+      <Button Content="💾 Экспорт CSV" 
+              Command="{Binding ExportToCsvCommand}"
+              Padding="15,8"/>
+      <Button Content="📄 Экспорт PDF" 
+              Command="{Binding ExportToPdfCommand}"
+              Background="#F44336"
+              Foreground="White"
+              Padding="15,8"/>
+        <Button Content="📈 Excel" 
+              Command="{Binding ExportToExcelCommand}"
+              Background="#4CAF50"
+              Foreground="White"
+              Padding="15,8"/>
+      <TextBlock Text="{Binding StatusMessage}" 
+                 VerticalAlignment="Center"
+                 FontWeight="SemiBold"
+                 Foreground="DarkGreen"
+                 TextWrapping="Wrap"/>
+    </StackPanel>
+
+    <!-- Вкладки отчётов -->
+    <TabControl Grid.Row="1" 
+                SelectedIndex="{Binding SelectedReportIndex}"
+                Margin="0,0,0,5">
+
+      <!-- Отчёт 1: Сводка по издательствам -->
+      <TabItem Header="📚 Сводка по издательствам">
+        <Grid RowDefinitions="Auto,*">
+          <TextBox Grid.Row="0"
+                   Text="{Binding PublisherFilter}" 
+                   Watermark="🔍 Фильтр по названию или городу..."
+                   Margin="0,5"/>
+          <DataGrid Grid.Row="1"
+                    ItemsSource="{Binding FilteredPublisherSummary}"
+                    IsReadOnly="True"
+                    AutoGenerateColumns="False"
+                    GridLinesVisibility="All"
+                    CanUserResizeColumns="True"
+                    CanUserReorderColumns="True"
+                    HorizontalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ID" 
+                                  Binding="{Binding PublisherId}" 
+                                  Width="Auto"/>
+              <DataGridTextColumn Header="Издательство" 
+                                  Binding="{Binding PublisherName}" 
+                                  Width="*"
+                                  MinWidth="180"/>
+              <DataGridTextColumn Header="Город" 
+                                  Binding="{Binding PublisherCity}" 
+                                  Width="*"
+                                  MinWidth="120"/>
+              <DataGridTextColumn Header="Книг" 
+                                  Binding="{Binding BookCount}" 
+                                  Width="Auto"/>
+              <DataGridTextColumn Header="Суммарная стоимость, руб." 
+                                  Binding="{Binding TotalFundValue, StringFormat={}{0:N0}}" 
+                                  Width="*"
+                                  MinWidth="170"/>
+              <DataGridTextColumn Header="Выдач" 
+                                  Binding="{Binding LoanCount}" 
+                                  Width="Auto"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </TabItem>
+
+      <!-- Отчёт 2: Рейтинг книг -->
+      <TabItem Header="⭐ Рейтинг книг">
+        <Grid RowDefinitions="Auto,*">
+          <TextBox Grid.Row="0"
+                   Text="{Binding BookRatingFilter}" 
+                   Watermark="🔍 Фильтр по названию или автору..."
+                   Margin="0,5"/>
+          <DataGrid Grid.Row="1"
+                    ItemsSource="{Binding FilteredBookRating}"
+                    IsReadOnly="True"
+                    AutoGenerateColumns="False"
+                    GridLinesVisibility="All"
+                    CanUserResizeColumns="True"
+                    CanUserReorderColumns="True"
+                    HorizontalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Шифр" 
+                                  Binding="{Binding BookCipher}" 
+                                  Width="Auto"
+                                  MinWidth="100"/>
+              <DataGridTextColumn Header="Название книги" 
+                                  Binding="{Binding BookName}" 
+                                  Width="*"
+                                  MinWidth="250"/>
+              <DataGridTextColumn Header="Автор" 
+                                  Binding="{Binding FirstAuthor}" 
+                                  Width="*"
+                                  MinWidth="180"/>
+              <DataGridTextColumn Header="Всего выдач" 
+                                  Binding="{Binding TotalLoans}" 
+                                  Width="Auto"
+                                  MinWidth="100"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </TabItem>
+
+      <!-- Отчёт 3: Читательская активность -->
+      <TabItem Header="👥 Читательская активность">
+        <Grid RowDefinitions="Auto,*">
+          <TextBox Grid.Row="0"
+                   Text="{Binding ReaderActivityFilter}" 
+                   Watermark="🔍 Фильтр по ФИО..."
+                   Margin="0,5"/>
+          <DataGrid Grid.Row="1"
+                    ItemsSource="{Binding FilteredReaderActivity}"
+                    IsReadOnly="True"
+                    AutoGenerateColumns="False"
+                    GridLinesVisibility="All"
+                    CanUserResizeColumns="True"
+                    CanUserReorderColumns="True"
+                    HorizontalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ID" 
+                                  Binding="{Binding ReaderId}" 
+                                  Width="Auto"/>
+              <DataGridTextColumn Header="Ф.И.О. читателя" 
+                                  Binding="{Binding ReaderFullName}" 
+                                  Width="*"
+                                  MinWidth="220"/>
+              <DataGridTextColumn Header="Телефон" 
+                                  Binding="{Binding ReaderPhone}" 
+                                  Width="Auto"
+                                  MinWidth="130"/>
+              <DataGridTextColumn Header="Книг взято" 
+                                  Binding="{Binding BooksTaken}" 
+                                  Width="Auto"
+                                  MinWidth="100"/>
+              <DataGridTextColumn Header="Последняя дата выдачи" 
+                                  Binding="{Binding LastLoanDate, StringFormat=dd.MM.yyyy}" 
+                                  Width="Auto"
+                                  MinWidth="160"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </TabItem>
+
+      <!-- Отчёт 4: Невостребованные книги -->
+      <TabItem Header="📖 Невостребованные книги">
+        <Grid RowDefinitions="Auto,*">
+          <TextBox Grid.Row="0"
+                   Text="{Binding UnclaimedFilter}" 
+                   Watermark="🔍 Фильтр по названию или автору..."
+                   Margin="0,5"/>
+          <DataGrid Grid.Row="1"
+                    ItemsSource="{Binding FilteredUnclaimedBooks}"
+                    IsReadOnly="True"
+                    AutoGenerateColumns="False"
+                    GridLinesVisibility="All"
+                    CanUserResizeColumns="True"
+                    CanUserReorderColumns="True"
+                    HorizontalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Шифр" 
+                                  Binding="{Binding BookCipher}" 
+                                  Width="Auto"
+                                  MinWidth="100"/>
+              <DataGridTextColumn Header="Название книги" 
+                                  Binding="{Binding BookName}" 
+                                  Width="*"
+                                  MinWidth="250"/>
+              <DataGridTextColumn Header="Автор" 
+                                  Binding="{Binding FirstAuthor}" 
+                                  Width="*"
+                                  MinWidth="180"/>
+              <DataGridTextColumn Header="Экз." 
+                                  Binding="{Binding NumberOfCopies}" 
+                                  Width="Auto"/>
+              <DataGridTextColumn Header="Издательство" 
+                                  Binding="{Binding PublisherName}" 
+                                  Width="*"
+                                  MinWidth="160"/>
+              <DataGridTextColumn Header="Год изд." 
+                                  Binding="{Binding YearOfPublication}" 
+                                  Width="Auto"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </TabItem>
+
+      <!-- Отчёт 5: Должники -->
+      <TabItem Header="⚠️ Должники">
+        <Grid RowDefinitions="Auto,*">
+          <TextBox Grid.Row="0"
+                   Text="{Binding DebtorFilter}" 
+                   Watermark="🔍 Фильтр по ФИО..."
+                   Margin="0,5"/>
+          <DataGrid Grid.Row="1"
+                    ItemsSource="{Binding FilteredDebtors}"
+                    IsReadOnly="True"
+                    AutoGenerateColumns="False"
+                    GridLinesVisibility="All"
+                    CanUserResizeColumns="True"
+                    CanUserReorderColumns="True"
+                    HorizontalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ID" 
+                                  Binding="{Binding ReaderId}" 
+                                  Width="Auto"/>
+              <DataGridTextColumn Header="Ф.И.О. должника" 
+                                  Binding="{Binding ReaderFullName}" 
+                                  Width="*"
+                                  MinWidth="200"/>
+              <DataGridTextColumn Header="Телефон" 
+                                  Binding="{Binding ReaderPhone}" 
+                                  Width="Auto"
+                                  MinWidth="130"/>
+              <DataGridTextColumn Header="Шифр книги" 
+                                  Binding="{Binding BookCipher}" 
+                                  Width="Auto"
+                                  MinWidth="100"/>
+              <DataGridTextColumn Header="Название книги" 
+                                  Binding="{Binding BookName}" 
+                                  Width="*"
+                                  MinWidth="220"/>
+              <DataGridTextColumn Header="Дата выдачи" 
+                                  Binding="{Binding DateOfIssue, StringFormat=dd.MM.yyyy}" 
+                                  Width="Auto"
+                                  MinWidth="110"/>
+              <DataGridTextColumn Header="Просрочено, дней" 
+                                  Binding="{Binding DaysOverdue}" 
+                                  Width="Auto"
+                                  MinWidth="130"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </TabItem>
+
+    </TabControl>
+
+  </Grid>
+</UserControl>

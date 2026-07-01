@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Kurs.ViewModels"
+        x:Class="Kurs.Views.LoanEditWindow"
+        x:DataType="vm:LoanEditViewModel"
+        Title="Редактирование выдачи"
+        Width="650"
+        Height="450"
+        WindowStartupLocation="CenterOwner">
+
+  <StackPanel Margin="15" Spacing="10">
+
+    <TextBlock Text="Книга:" FontWeight="Bold"/>
+    <ComboBox ItemsSource="{Binding Books}"
+              SelectedItem="{Binding SelectedBook}"
+              DisplayMemberBinding="{Binding DisplayName}"
+              Width="550"/>
+    
+    <!-- Сообщение о доступности -->
+    <TextBlock Text="{Binding AvailabilityMessage}"
+               FontWeight="SemiBold"
+               FontSize="12">
+      <TextBlock.Styles>
+        <Style Selector="TextBlock">
+          <Setter Property="Foreground" Value="Green"/>
+        </Style>
+      </TextBlock.Styles>
+    </TextBlock>
+
+    <TextBlock Text="Читатель:" FontWeight="Bold"/>
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <ComboBox ItemsSource="{Binding Readers}"
+                SelectedItem="{Binding SelectedReader}"
+                DisplayMemberBinding="{Binding ReaderFullName}"
+                Width="300"/>
+      <Button Content="+ Новый читатель"
+              Command="{Binding CreateNewReaderCommand}"
+              VerticalAlignment="Center"/>
+    </StackPanel>
+
+    <TextBlock Text="Дата выдачи:" FontWeight="Bold"/>
+    <DatePicker SelectedDate="{Binding DateOfIssue}"/>
+
+    <TextBlock Text="Подпись:" FontWeight="Bold"/>
+    <TextBox Text="{Binding Signature}" Watermark="Введите подпись"/>
+
+    <TextBlock Text="{Binding ErrorMessage}"
+               Foreground="Red"
+               TextWrapping="Wrap"
+               FontWeight="Bold"/>
+
+    <StackPanel Orientation="Horizontal" 
+                HorizontalAlignment="Right" 
+                Spacing="10" 
+                Margin="0,15,0,0">
+      <Button Content="Сохранить" 
+              Command="{Binding SaveCommand}" 
+              IsDefault="True"/>
+      <Button Content="Отмена" 
+              Command="{Binding CancelCommand}" 
+              IsCancel="True"/>
+    </StackPanel>
+
+  </StackPanel>
+</Window>

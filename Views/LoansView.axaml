@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kurs.ViewModels"
+             x:Class="Kurs.LoansView"
+             x:DataType="vm:LoansViewModel">
+
+  <Grid RowDefinitions="Auto,*,Auto">
+    <StackPanel Grid.Row="0" 
+                Orientation="Horizontal" 
+                Margin="10" 
+                Spacing="10">
+      <Button Content="➕ Добавить" Command="{Binding AddCommand}"/>
+      <Button Content="✏️ Редактировать" Command="{Binding EditCommand}"/>
+      <Button Content="🗑️ Удалить" Command="{Binding DeleteCommand}"/>
+      <Button Content="🔄 Обновить" Command="{Binding LoadCommand}"/>
+    </StackPanel>
+
+    <DataGrid Grid.Row="1"
+              ItemsSource="{Binding Loans}"
+              SelectedItem="{Binding SelectedLoan}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="All"
+              Margin="10,0">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="ID" Binding="{Binding LoanId}" Width="Auto"/>
+        <DataGridTextColumn Header="Шифр книги" Binding="{Binding BookCipher}" Width="Auto"/>
+        <DataGridTextColumn Header="ID читателя" Binding="{Binding ReaderId}" Width="Auto"/>
+        <DataGridTextColumn Header="Дата выдачи" Binding="{Binding DateOfIssue}" Width="*"/>
+        <DataGridTextColumn Header="Подпись" Binding="{Binding Signature}" Width="*"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <TextBlock Grid.Row="2" 
+               Text="{Binding StatusMessage}" 
+               Foreground="Gray" 
+               Margin="10"/>
+  </Grid>
+
+</UserControl>

@@ -1,0 +1,76 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Kurs.ViewModels"
+        x:Class="Kurs.Views.BookEditWindow"
+        x:DataType="vm:BookEditViewModel"
+        Title="Книга издательства"
+        Width="450"
+        Height="450"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+  <Grid Margin="15" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*,Auto">
+    <StackPanel Grid.Row="0" Margin="0,3">
+      <TextBlock Text="Шифр книги:*"/>
+      <TextBox Text="{Binding BookCipher}" Watermark="Например: BK-016"/>
+    </StackPanel>
+
+    <StackPanel Grid.Row="1" Margin="0,3">
+      <TextBlock Text="Автор:"/>
+      <TextBox Text="{Binding FirstAuthor}" Watermark="Фамилия И.О."/>
+    </StackPanel>
+
+    <StackPanel Grid.Row="2" Margin="0,3">
+      <TextBlock Text="Наименование:*"/>
+      <TextBox Text="{Binding BookName}" Watermark="Название книги"/>
+    </StackPanel>
+
+    <StackPanel Grid.Row="3" Margin="0,3">
+      <TextBlock Text="Год издания:"/>
+      <NumericUpDown Value="{Binding YearOfPublication}" Minimum="1800" Maximum="2100"/>
+    </StackPanel>
+
+    <StackPanel Grid.Row="4" Margin="0,3">
+      <TextBlock Text="Цена:*"/>
+      <NumericUpDown Value="{Binding BookPrice}" Minimum="1" Maximum="100000"/>
+    </StackPanel>
+
+    <StackPanel Grid.Row="5" Margin="0,3">
+      <TextBlock Text="Количество копий:*"/>
+      <NumericUpDown Value="{Binding NumberOfCopies}" Minimum="1" Maximum="10000"/>
+    </StackPanel>
+
+    <!-- Выбор издателя -->
+    <StackPanel Grid.Row="6" Margin="0,3" IsVisible="{Binding IsPublisherComboEnabled}">
+      <TextBlock Text="Издатель:*"/>
+      <ComboBox ItemsSource="{Binding PublishersList}"
+                SelectedItem="{Binding SelectedPublisher}"
+                IsEnabled="{Binding IsPublisherComboEnabled}">
+        <ComboBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding PublisherName}"/>
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+    </StackPanel>
+
+    <!-- Предвыбранный издатель (только для чтения) -->
+    <StackPanel Grid.Row="6" Margin="0,3" IsVisible="{Binding !IsPublisherComboEnabled}">
+      <TextBlock Text="Издатель:*"/>
+      <TextBlock Text="{Binding SelectedPublisher.PublisherName}" 
+                 FontWeight="Bold" 
+                 Margin="0,5"/>
+    </StackPanel>
+
+    <TextBlock Grid.Row="7" 
+               Text="{Binding ErrorMessage}" 
+               Foreground="Red" 
+               TextWrapping="Wrap"/>
+
+    <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+      <Button Content="Сохранить" Command="{Binding SaveCommand}" IsDefault="True"/>
+      <Button Content="Отмена" Command="{Binding CancelCommand}" IsCancel="True"/>
+    </StackPanel>
+  </Grid>
+
+</Window>
